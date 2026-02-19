@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Donor - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container" style="max-width: 700px;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h2>Support Crisis Relief</h2>
+                    <p>Your donation directly funds emergency response and community recovery efforts worldwide.</p>
+                </div>
+
+                <form id="donor-form" class="card" style="padding: 32px;">
+                    <!-- Personal Information -->
+                    <h3 style="margin-top: 0;">Personal Information</h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="John">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number (optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <!-- Donation Information -->
+                    <h3>Donation Preferences</h3>
+
+                    <div class="form-group">
+                        <label for="donation-type">How would you like to donate?</label>
+                        <select id="donation-type" name="donationType" required>
+                            <option value="">Select donation type</option>
+                            <option value="one-time">One-Time Donation</option>
+                            <option value="monthly">Monthly Recurring Donation</option>
+                            <option value="corporate">Corporate Donation</option>
+                            <option value="in-kind">In-Kind Donation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Donation Amount ($)</label>
+                        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                            <button type="button" class="amount-btn" data-amount="25">$25</button>
+                            <button type="button" class="amount-btn" data-amount="50">$50</button>
+                            <button type="button" class="amount-btn" data-amount="100">$100</button>
+                            <button type="button" class="amount-btn" data-amount="250">$250</button>
+                            <button type="button" class="amount-btn" data-amount="500">$500</button>
+                        </div>
+                        <input type="number" id="amount" name="amount" min="1" placeholder="Enter custom amount" required>
+                    </div>
+
+                    <!-- Focus Area -->
+                    <div class="form-group">
+                        <label>Which area should we prioritize your donation?</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="focusArea" value="medical" style="width: auto; padding: 0;">
+                                Medical Aid
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="focusArea" value="shelter" style="width: auto; padding: 0;">
+                                Shelter & Housing
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="focusArea" value="food" style="width: auto; padding: 0;">
+                                Food & Water
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="focusArea" value="education" style="width: auto; padding: 0;">
+                                Education
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="focusArea" value="infrastructure" style="width: auto; padding: 0;">
+                                Infrastructure
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="focusArea" value="any" style="width: auto; padding: 0;">
+                                Greatest Need
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Organization Info (optional) -->
+                    <h3>Organization Information (Optional)</h3>
+
+                    <div class="form-group">
+                        <label for="organization">Organization Name</label>
+                        <input type="text" id="organization" name="organization" placeholder="ABC Corporation">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Donation Purpose</label>
+                        <div style="display: flex; gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="purpose" value="personal" checked style="width: auto; padding: 0;">
+                                Personal
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="purpose" value="corporate" style="width: auto; padding: 0;">
+                                Corporate/Business
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="purpose" value="memorial" style="width: auto; padding: 0;">
+                                In Memory
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Preferences -->
+                    <h3>Communication Preferences</h3>
+
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-weight: normal;">
+                            <input type="checkbox" name="updates" checked style="width: auto; padding: 0;">
+                            <span>Send me impact updates about how my donation is being used</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                            <input type="checkbox" name="news" style="width: auto; padding: 0;">
+                            <span>Subscribe to our monthly newsletter</span>
+                        </label>
+                    </div>
+
+                    <!-- Terms -->
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: flex; align-items: start; gap: 8px; font-weight: normal;">
+                            <input type="checkbox" name="terms" required style="width: auto; padding: 0; margin-top: 4px;">
+                            <span>I agree to the Terms of Service and Privacy Policy</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-bottom: 16px;">Continue to Payment</button>
+
+                    <p style="text-align: center; margin: 0;">
+                        Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Log in here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .amount-btn {
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .amount-btn:hover,
+        .amount-btn.active {
+            border-color: var(--primary);
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--primary);
+        }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Amount button functionality
+            const amountBtns = document.querySelectorAll('.amount-btn');
+            const amountInput = document.getElementById('amount');
+
+            amountBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    amountBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    amountInput.value = btn.dataset.amount;
+                });
+            });
+
+            // Form submission
+            const form = document.getElementById('donor-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                const data = {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    role: 'donor',
+                    donationType: formData.get('donationType'),
+                    amount: parseFloat(formData.get('amount')),
+                    focusArea: formData.get('focusArea'),
+                    organization: formData.get('organization'),
+                    purpose: formData.get('purpose'),
+                    subscribeToUpdates: formData.get('updates') === 'on'
+                };
+                
+                const result = auth.register(data);
+                
+                if (result.success) {
+                    showNotification('Registration successful! Proceeding to payment...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard-donor.html';
+                    }, 1500);
+                } else {
+                    showNotification('Registration failed. Please try again.', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

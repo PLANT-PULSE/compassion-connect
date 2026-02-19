@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container" style="max-width: 800px;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h2>Join Our Community</h2>
+                    <p>Choose your role to get started. Every contribution makes a difference.</p>
+                </div>
+
+                <!-- Role Selection -->
+                <div id="role-selection">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 48px;">
+                        <div class="card role-card" onclick="selectRole('donor')" style="cursor: pointer; text-align: center; transition: var(--transition);">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #10B981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                                <span style="font-size: 2rem;">💰</span>
+                            </div>
+                            <h3 style="color: #10B981;">Donor</h3>
+                            <p>Fund verified crisis response efforts and track your impact</p>
+                            <ul style="text-align: left; color: var(--text-secondary); margin-top: 16px;">
+                                <li>✓ Make one-time or recurring donations</li>
+                                <li>✓ Track your donation impact</li>
+                                <li>✓ Receive impact updates</li>
+                            </ul>
+                        </div>
+
+                        <div class="card role-card" onclick="selectRole('volunteer')" style="cursor: pointer; text-align: center; transition: var(--transition);">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #3B82F6, #1D4ED8); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                                <span style="font-size: 2rem;">🤝</span>
+                            </div>
+                            <h3 style="color: #3B82F6;">Volunteer</h3>
+                            <p>Offer your time and skills to help communities in need</p>
+                            <ul style="text-align: left; color: var(--text-secondary); margin-top: 16px;">
+                                <li>✓ Browse volunteer opportunities</li>
+                                <li>✓ Apply with your skills</li>
+                                <li>✓ Track your volunteer hours</li>
+                            </ul>
+                        </div>
+
+                        <div class="card role-card" onclick="selectRole('coordinator')" style="cursor: pointer; text-align: center; transition: var(--transition);">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                                <span style="font-size: 2rem;">🏢</span>
+                            </div>
+                            <h3 style="color: var(--primary);">Coordinator</h3>
+                            <p>Lead crisis response efforts in your community</p>
+                            <ul style="text-align: left; color: var(--text-secondary); margin-top: 16px;">
+                                <li>✓ Post verified cases</li>
+                                <li>✓ Coordinate volunteers</li>
+                                <li>✓ Manage relief efforts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form -->
+                <div id="registration-form" class="card" style="padding: 32px; display: none;">
+                    <h3 id="form-title" style="margin-top: 0;"></h3>
+                    <form id="register-form">
+                        <!-- Common Fields -->
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="john@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+
+                        <!-- Volunteer-specific Fields -->
+                        <div id="volunteer-fields" style="display: none;">
+                            <div class="form-group">
+                                <label>Primary Skills</label>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                        <input type="checkbox" name="skills" value="medical"> Medical
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                        <input type="checkbox" name="skills" value="logistics"> Logistics
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                        <input type="checkbox" name="skills" value="construction"> Construction
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                        <input type="checkbox" name="skills" value="teaching"> Teaching
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="availability">Availability</label>
+                                <select id="availability" name="availability">
+                                    <option value="">Select availability</option>
+                                    <option value="weekends">Weekends</option>
+                                    <option value="weekdays">Weekdays</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Donor-specific Fields -->
+                        <div id="donor-fields" style="display: none;">
+                            <div class="form-group">
+                                <label>Donation Type</label>
+                                <div style="display: flex; gap: 16px;">
+                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                        <input type="radio" name="donationType" value="one-time" checked> One-time
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                        <input type="radio" name="donationType" value="monthly"> Monthly
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coordinator-specific Fields -->
+                        <div id="coordinator-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="organization">Organization/Center Name</label>
+                                <input type="text" id="organization" name="organization" placeholder="Your Organization">
+                            </div>
+                            <div class="form-group">
+                                <label for="center-code">Center Code (GH08080 format)</label>
+                                <input type="text" id="center-code" name="centerCode" placeholder="GH08080" pattern="GH[0-9]{5}">
+                            </div>
+                            <p style="margin-top: 16px; color: var(--text-secondary); font-size: 0.875rem;">Note: Coordinators require approval. <a href="coordinator-application.html" style="color: var(--primary);">Apply here</a> for coordinator status.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" required placeholder="City, Country">
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: flex; align-items: start; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="terms" required style="width: auto; padding: 0; margin-top: 4px;">
+                                <span>I agree to the Terms of Service and Privacy Policy</span>
+                            </label>
+                        </div>
+
+                        <div style="display: flex; gap: 12px;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Register</button>
+                            <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="showRoleSelection()">Back</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let selectedRole = '';
+        
+        function selectRole(role) {
+            selectedRole = role;
+            
+            // Hide role selection, show form
+            document.getElementById('role-selection').style.display = 'none';
+            document.getElementById('registration-form').style.display = 'block';
+            
+            // Set form title
+            const titles = {
+                'donor': 'Register as Donor',
+                'volunteer': 'Register as Volunteer',
+                'coordinator': 'Register as Coordinator'
+            };
+            document.getElementById('form-title').textContent = titles[role];
+            
+            // Show role-specific fields
+            document.getElementById('volunteer-fields').style.display = role === 'volunteer' ? 'block' : 'none';
+            document.getElementById('donor-fields').style.display = role === 'donor' ? 'block' : 'none';
+            document.getElementById('coordinator-fields').style.display = role === 'coordinator' ? 'block' : 'none';
+        }
+        
+        function showRoleSelection() {
+            document.getElementById('role-selection').style.display = 'block';
+            document.getElementById('registration-form').style.display = 'none';
+            selectedRole = '';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('register-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                const data = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    role: selectedRole,
+                    location: formData.get('location')
+                };
+                
+                // Add role-specific data
+                if (selectedRole === 'volunteer') {
+                    data.skills = formData.getAll('skills');
+                    data.availability = formData.get('availability');
+                } else if (selectedRole === 'donor') {
+                    data.donationType = formData.get('donationType');
+                } else if (selectedRole === 'coordinator') {
+                    data.organization = formData.get('organization');
+                    data.centerCode = formData.get('centerCode');
+                }
+                
+                const result = auth.register(data);
+                
+                if (result.success) {
+                    showNotification('Registration successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        if (selectedRole === 'coordinator') {
+                            window.location.href = 'coordinator-application.html';
+                        } else {
+                            window.location.href = `dashboard-${selectedRole}.html`;
+                        }
+                    }, 1500);
+                } else {
+                    showNotification('Registration failed. Please try again.', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

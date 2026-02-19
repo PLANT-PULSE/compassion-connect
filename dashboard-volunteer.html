@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="dashboard-volunteer.html" class="active">Dashboard</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="profile-volunteer.html">My Profile</a></li>
+                <li><a href="#" class="btn btn-primary logout-link">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container">
+                <h2>Welcome, <span id="user-name">Volunteer</span>!</h2>
+                <p>Your contributions are making a real difference in communities around the world.</p>
+
+                <!-- Stats Overview -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 32px 0;">
+                    <div class="stat-card">
+                        <h3 id="hours-count">0</h3>
+                        <p>Volunteer Hours</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="cases-count">0</h3>
+                        <p>Cases Supported</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="impact-count">0</h3>
+                        <p>People Helped</p>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 32px;">
+                    <!-- Active Cases -->
+                    <section>
+                        <h3>Your Active Cases</h3>
+                        <div id="active-cases" style="display: flex; flex-direction: column; gap: 16px;">
+                            <!-- Cases will be rendered here -->
+                        </div>
+                    </section>
+
+                    <!-- Quick Actions -->
+                    <section>
+                        <div class="card">
+                            <h3 style="margin-top: 0;">Quick Actions</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <a href="browse-cases.html" class="btn btn-primary" style="text-align: center;">Browse More Cases</a>
+                                <a href="profile-volunteer.html" class="btn btn-secondary" style="text-align: center;">Edit Profile</a>
+                                <a href="#" class="btn btn-secondary" style="text-align: center;">View Opportunities</a>
+                                <a href="#" class="btn btn-secondary" style="text-align: center;">Message Coordinator</a>
+                            </div>
+                        </div>
+
+                        <!-- Skills Badge -->
+                        <div class="card" style="margin-top: 16px;">
+                            <h4 style="margin-top: 0;">Your Skills</h4>
+                            <div id="skills-container" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <!-- Skills will be rendered here -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Upcoming Opportunities -->
+                <section style="margin-top: 48px;">
+                    <h3>Recommended Opportunities</h3>
+                    <div id="opportunities-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;">
+                        <!-- Opportunities will be rendered here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .opportunity-item {
+            background-color: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .opportunity-item h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+        }
+
+        .opportunity-item p {
+            margin: 0 0 12px 0;
+            font-size: 0.875rem;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .case-assignment {
+            background-color: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .case-assignment h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .case-assignment .case-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .case-assignment p {
+            margin-bottom: 12px;
+        }
+
+        .case-assignment button {
+            width: 100%;
+        }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.getCurrentUser();
+            
+            if (!user || user.role !== 'volunteer') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update user name
+            document.getElementById('user-name').textContent = user.name;
+
+            // Update stats
+            document.getElementById('hours-count').textContent = Math.floor(Math.random() * 100) + 10;
+            document.getElementById('cases-count').textContent = mockData.cases.length;
+            document.getElementById('impact-count').textContent = Math.floor(Math.random() * 5000) + 1000;
+
+            // Render active cases
+            const casesContainer = document.getElementById('active-cases');
+            const activeCases = mockData.cases.slice(0, 2);
+            
+            casesContainer.innerHTML = activeCases.map(caseData => `
+                <div class="case-assignment">
+                    <h4>${caseData.title}</h4>
+                    <p class="case-role">📍 ${caseData.location}</p>
+                    <p>${caseData.description}</p>
+                    <a href="case-detail.html?id=${caseData.id}" class="btn btn-primary" style="width: 100%; text-align: center;">View Details</a>
+                </div>
+            `).join('');
+
+            // Render skills
+            if (user.skills) {
+                const skillsContainer = document.getElementById('skills-container');
+                skillsContainer.innerHTML = user.skills.map(skill => 
+                    `<span class="skill-badge">${skill.replace('-', ' ').toUpperCase()}</span>`
+                ).join('');
+            }
+
+            // Render opportunities
+            const oppGrid = document.getElementById('opportunities-grid');
+            const opportunities = [
+                { title: 'Medical Support Team', location: 'Turkey', case: 'case1', type: 'Critical' },
+                { title: 'Logistics Coordinator', location: 'Thailand', case: 'case2', type: 'High Priority' },
+                { title: 'Shelter Setup', location: 'California', case: 'case3', type: 'Ongoing' }
+            ];
+
+            oppGrid.innerHTML = opportunities.map(opp => `
+                <div class="opportunity-item">
+                    <h4>${opp.title}</h4>
+                    <p>📍 ${opp.location}</p>
+                    <p><span style="background-color: rgba(245, 158, 11, 0.2); color: var(--primary); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">${opp.type}</span></p>
+                    <button class="btn btn-secondary" style="margin-top: auto;" onclick="window.location.href='case-detail.html?id=${opp.case}'">View Opportunity</button>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

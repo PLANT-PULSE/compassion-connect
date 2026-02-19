@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crisis & Community Support Platform - Coordinating disaster relief and volunteer efforts">
+    <title>Crisis & Community Support Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Badge -->
+    <div class="demo-badge">DEMO PLATFORM</div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="register.html">Get Involved</a></li>
+                <li class="notification-bell" onclick="window.location.href='inbox.html'">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                    <span class="notification-badge" id="unread-badge" style="display: none;">0</span>
+                </li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section class="hero-carousel">
+        <!-- Slide 1 -->
+        <div class="carousel-slide active">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&h=900&fit=crop" alt="Children receiving help">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Restoring Hope. One Community at a Time.</h2>
+                    <p style="color: #FFFFFF;">Join thousands of volunteers and donors coordinating relief efforts in real-time. Every action counts in times of crisis.</p>
+                    <div class="hero-buttons">
+                        <a href="browse-cases.html" class="btn btn-primary">Browse Active Cases</a>
+                        <a href="register-volunteer.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Become a Volunteer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600&h=900&fit=crop" alt="Community water project">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Clean Water for Every Community</h2>
+                    <p style="color: #FFFFFF;">Help us bring clean, safe drinking water to families in need across Africa.</p>
+                    <div class="hero-buttons">
+                        <a href="browse-cases.html" class="btn btn-primary">View Water Projects</a>
+                        <a href="register.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600&h=900&fit=crop" alt="Volunteers helping">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Your Help Makes a Difference</h2>
+                    <p style="color: #FFFFFF;">Whether you can give time, money, or expertise - every contribution helps save lives.</p>
+                    <div class="hero-buttons">
+                        <a href="register-volunteer.html" class="btn btn-primary">Volunteer With Us</a>
+                        <a href="about.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 4: Healthcare -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&h=900&fit=crop" alt="Healthcare and medical care">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Healthcare for All</h2>
+                    <p style="color: #FFFFFF;">Bringing medical care and health services to underserved communities across Africa.</p>
+                    <div class="hero-buttons">
+                        <a href="browse-cases.html" class="btn btn-primary">View Health Cases</a>
+                        <a href="register.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Support Healthcare</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 5: Food Security -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?w=1600&h=900&fit=crop" alt="Food and nutrition">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Fighting Hunger Together</h2>
+                    <p style="color: #FFFFFF;">Providing nutritious food to families facing malnutrition and food insecurity.</p>
+                    <div class="hero-buttons">
+                        <a href="browse-cases.html" class="btn btn-primary">Support Food Programs</a>
+                        <a href="register.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Donate Food</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 6: Education -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&h=900&fit=crop" alt="Education and children">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Education for Every Child</h2>
+                    <p style="color: #FFFFFF;">Supporting schools and learning materials for children in disadvantaged communities.</p>
+                    <div class="hero-buttons">
+                        <a href="browse-cases.html" class="btn btn-primary">View Education Needs</a>
+                        <a href="register.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Sponsor Education</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 7: Emergency Relief -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1559723578-d3043387374c?w=1600&h=900&fit=crop" alt="Emergency relief">
+            <div class="carousel-overlay">
+                <div class="carousel-content">
+                    <h2 style="color: #FFFFFF;">Emergency Response</h2>
+                    <p style="color: #FFFFFF;">Rapid deployment of resources during natural disasters and humanitarian crises.</p>
+                    <div class="hero-buttons">
+                        <a href="browse-cases.html" class="btn btn-primary">Emergency Cases</a>
+                        <a href="register-volunteer.html" class="btn btn-secondary" style="border-color: white; color: white; background: rgba(255,255,255,0.2);">Join Response Team</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navigation -->
+        <button class="carousel-arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="carousel-arrow next" onclick="changeSlide(1)">&#10095;</button>
+        <div class="carousel-nav">
+            <button class="carousel-dot active" onclick="goToSlide(0)"></button>
+            <button class="carousel-dot" onclick="goToSlide(1)"></button>
+            <button class="carousel-dot" onclick="goToSlide(2)"></button>
+            <button class="carousel-dot" onclick="goToSlide(3)"></button>
+            <button class="carousel-dot" onclick="goToSlide(4)"></button>
+            <button class="carousel-dot" onclick="goToSlide(5)"></button>
+            <button class="carousel-dot" onclick="goToSlide(6)"></button>
+        </div>
+    </section>
+
+    <!-- Scripture Quote Section -->
+    <section class="scripture-section">
+        <div class="container">
+            <div class="scripture-card">
+                <p class="scripture-text">"Faith by itself, if it is not accompanied by action, is dead."</p>
+                <p class="scripture-reference">— James 2:17</p>
+            </div>
+            <div class="scripture-card">
+                <p class="scripture-text">"Whoever is kind to the poor lends to the LORD, and he will reward them for what they have done."</p>
+                <p class="scripture-reference">— Proverbs 19:17</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3 class="counter" data-target="2847">0</h3>
+                <p>Active Cases</p>
+            </div>
+            <div class="stat-card">
+                <h3 class="counter" data-target="18392">0</h3>
+                <p>Active Volunteers</p>
+            </div>
+            <div class="stat-card">
+                <h3 class="counter" data-target="4.2" data-prefix="$" data-suffix="M">$0</h3>
+                <p>Funds Raised</p>
+            </div>
+            <div class="stat-card">
+                <h3 class="counter" data-target="47">0</h3>
+                <p>Countries Served</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgent Cases Preview -->
+    <section class="urgent-cases">
+        <div class="container">
+            <h2>Urgent Cases</h2>
+            <p>These critical situations need your immediate attention and support.</p>
+            <div class="cases-grid">
+                <div class="card case-card">
+                    <img src="https://images.unsplash.com/photo-1541976590-713941681591?w=600&h=400&fit=crop" alt="Clean Water Project" class="case-image">
+                    <div class="case-content">
+                        <span class="urgency-badge urgency-critical" style="background-color: #FEE2E2; color: #DC2626; padding: 4px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">CRITICAL</span>
+                        <h3>Clean Water Project - Kwahu</h3>
+                        <p class="case-location">📍 Kwahu, Ghana</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                        <p class="progress-text">$7,500 raised of $15,000 goal</p>
+                        <a href="case-detail.html?id=case1" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="card case-card">
+                    <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=600&h=400&fit=crop" alt="Malnutrition Treatment" class="case-image">
+                    <div class="case-content">
+                        <span class="urgency-badge urgency-critical" style="background-color: #FEE2E2; color: #DC2626; padding: 4px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">CRITICAL</span>
+                        <h3>Malnutrition Treatment</h3>
+                        <p class="case-location">📍 Accra, Ghana</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <p class="progress-text">$3,200 raised of $8,000 goal</p>
+                        <a href="case-detail.html?id=case2" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="card case-card">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop" alt="Disease Outbreak" class="case-image">
+                    <div class="case-content">
+                        <span class="urgency-badge urgency-high" style="background-color: #FEF3C7; color: #D97706; padding: 4px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">HIGH PRIORITY</span>
+                        <h3>Disease Outbreak Response</h3>
+                        <p class="case-location">📍 Kumasi, Ghana</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%"></div>
+                        </div>
+                        <p class="progress-text">$18,000 raised of $25,000 goal</p>
+                        <a href="case-detail.html?id=case3" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2>How We Work Together</h2>
+        <div class="process-grid">
+            <div class="process-card">
+                <div class="process-number">1</div>
+                <h3>Report Crisis</h3>
+                <p>Local coordinators report emerging crises and community needs in real-time.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">2</div>
+                <h3>Organize Response</h3>
+                <p>Our platform mobilizes volunteers and coordinates relief efforts efficiently.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">3</div>
+                <h3>Track Impact</h3>
+                <p>Every donation and volunteer hour is tracked and made transparent.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">4</div>
+                <h3>Rebuild Together</h3>
+                <p>We support long-term recovery and community resilience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <h2>Ready to Make an Impact?</h2>
+        <p>Choose your way to help the community in crisis</p>
+        <div class="cta-buttons">
+            <a href="register-volunteer.html" class="btn btn-primary">Volunteer Now</a>
+            <a href="dashboard-donor.html" class="btn btn-secondary">Donate Now</a>
+        </div>
+        <div class="scripture-quote">
+            <p>"God loves a cheerful giver."</p>
+            <p class="scripture-reference">— 2 Corinthians 9:7</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            // Remove active class from all slides and dots
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Add active class to current slide and dot
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+        
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            showSlide(currentSlide);
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance carousel every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+        
+        // Counter Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.counter');
+            
+            const animateCounter = (counter) => {
+                const target = parseFloat(counter.dataset.target);
+                const prefix = counter.dataset.prefix || '';
+                const suffix = counter.dataset.suffix || '';
+                const duration = 2000;
+                const start = 0;
+                const startTime = performance.now();
+                
+                const updateCounter = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing function
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    
+                    const current = target * easeOut;
+                    
+                    if (target >= 1000) {
+                        counter.textContent = prefix + (current / 1000).toFixed(1) + 'M' + suffix;
+                    } else {
+                        counter.textContent = prefix + Math.floor(current).toLocaleString() + suffix;
+                    }
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                };
+                
+                requestAnimationFrame(updateCounter);
+            };
+            
+            // Intersection Observer for counters
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => observer.observe(counter));
+        });
+    </script>
+</body>
+</html>

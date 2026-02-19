@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="admin-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="#">Cases</a></li>
+                <li><a href="#">Users</a></li>
+                <li><a href="#">Finance</a></li>
+                <li><a href="#" class="btn btn-primary logout-link">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                    <div>
+                        <h2 style="margin-bottom: 8px;">Admin Dashboard</h2>
+                        <p>Platform overview and management controls</p>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-secondary">Export Report</button>
+                        <button class="btn btn-primary">+ New Case</button>
+                    </div>
+                </div>
+
+                <!-- Admin Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 32px 0;">
+                    <div class="stat-card">
+                        <h3>156</h3>
+                        <p>Total Cases</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2,847</h3>
+                        <p>Active Volunteers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>$4.2M</h3>
+                        <p>Total Funds</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Pending Approvals</p>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px;">
+                    <!-- Case Approvals -->
+                    <section>
+                        <h3>Case Approvals</h3>
+                        <div class="card" style="padding: 0; overflow: hidden;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background-color: var(--surface-light);">
+                                        <th style="text-align: left; padding: 12px; color: var(--text-secondary);">Case</th>
+                                        <th style="text-align: center; padding: 12px; color: var(--text-secondary);">Status</th>
+                                        <th style="text-align: center; padding: 12px; color: var(--text-secondary);">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px;">Nigeria Flood Relief</td>
+                                        <td style="text-align: center; padding: 12px;"><span style="background-color: rgba(245, 158, 11, 0.2); color: var(--primary); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Pending</span></td>
+                                        <td style="text-align: center; padding: 12px;">
+                                            <button class="btn btn-primary" style="padding: 4px 12px; font-size: 0.875rem;">Review</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px;">Kenya Drought Response</td>
+                                        <td style="text-align: center; padding: 12px;"><span style="background-color: rgba(245, 158, 11, 0.2); color: var(--primary); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Pending</span></td>
+                                        <td style="text-align: center; padding: 12px;">
+                                            <button class="btn btn-primary" style="padding: 4px 12px; font-size: 0.875rem;">Review</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px;">Ghana Medical Camp</td>
+                                        <td style="text-align: center; padding: 12px;"><span style="background-color: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Active</span></td>
+                                        <td style="text-align: center; padding: 12px;">
+                                            <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.875rem;">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- User Management -->
+                    <section>
+                        <h3>User Management</h3>
+                        <div class="card" style="padding: 0; overflow: hidden;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background-color: var(--surface-light);">
+                                        <th style="text-align: left; padding: 12px; color: var(--text-secondary);">User</th>
+                                        <th style="text-align: center; padding: 12px; color: var(--text-secondary);">Role</th>
+                                        <th style="text-align: center; padding: 12px; color: var(--text-secondary);">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px;">Sarah Johnson</td>
+                                        <td style="text-align: center; padding: 12px;">Coordinator</td>
+                                        <td style="text-align: center; padding: 12px;">
+                                            <span style="background-color: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Verified</span>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px;">James Chen</td>
+                                        <td style="text-align: center; padding: 12px;">Volunteer</td>
+                                        <td style="text-align: center; padding: 12px;">
+                                            <span style="background-color: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Verified</span>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px;">Mike Peters</td>
+                                        <td style="text-align: center; padding: 12px;">Coordinator</td>
+                                        <td style="text-align: center; padding: 12px;">
+                                            <span style="background-color: rgba(239, 68, 68, 0.2); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Suspended</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Financial Monitoring -->
+                <section style="margin-top: 48px;">
+                    <h3>Financial Monitoring</h3>
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background-color: var(--surface-light);">
+                                    <th style="text-align: left; padding: 16px; color: var(--text-secondary);">Transaction ID</th>
+                                    <th style="text-align: left; padding: 16px; color: var(--text-secondary);">Type</th>
+                                    <th style="text-align: right; padding: 16px; color: var(--text-secondary);">Amount</th>
+                                    <th style="text-align: center; padding: 16px; color: var(--text-secondary);">Status</th>
+                                    <th style="text-align: center; padding: 16px; color: var(--text-secondary);">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 16px;">TXN-001</td>
+                                    <td style="padding: 16px;">Donation</td>
+                                    <td style="text-align: right; padding: 16px; color: var(--success);">+$5,000</td>
+                                    <td style="text-align: center; padding: 16px;"><span style="background-color: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Completed</span></td>
+                                    <td style="text-align: center; padding: 16px;">Feb 15, 2024</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 16px;">TXN-002</td>
+                                    <td style="padding: 16px;">Withdrawal</td>
+                                    <td style="text-align: right; padding: 16px; color: var(--danger);">-$2,500</td>
+                                    <td style="text-align: center; padding: 16px;"><span style="background-color: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Completed</span></td>
+                                    <td style="text-align: center; padding: 16px;">Feb 14, 2024</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 16px;">TXN-003</td>
+                                    <td style="padding: 16px;">Donation</td>
+                                    <td style="text-align: right; padding: 16px; color: var(--success);">+$1,000</td>
+                                    <td style="text-align: center; padding: 16px;"><span style="background-color: rgba(245, 158, 11, 0.2); color: var(--primary); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;">Pending</span></td>
+                                    <td style="text-align: center; padding: 16px;">Feb 14, 2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Audit Log -->
+                <section style="margin-top: 48px;">
+                    <h3>Recent Audit Log</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="card" style="padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <p style="margin: 0; font-weight: 600;">Case approved: Turkey Earthquake Relief</p>
+                                    <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">By Admin</p>
+                                </div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <p style="margin: 0; font-weight: 600;">User suspended: Mike Peters</p>
+                                    <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Violation of terms</p>
+                                </div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">5 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <p style="margin: 0; font-weight: 600;">Funds transferred: $15,000</p>
+                                    <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">To Kenya Drought Response</p>
+                                </div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.getCurrentUser();
+            
+            // For demo purposes, allow access
+            if (!user) {
+                // Would normally redirect to login
+                console.log('No user logged in - using demo mode');
+            }
+        });
+    </script>
+</body>
+</html>

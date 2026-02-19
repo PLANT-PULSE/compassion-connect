@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Volunteer - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container" style="max-width: 700px;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h2>Become a Volunteer</h2>
+                    <p>Join thousands helping communities in crisis. Fill out your profile and start making a difference.</p>
+                </div>
+
+                <form id="volunteer-form" class="card" style="padding: 32px;">
+                    <!-- Personal Information -->
+                    <h3 style="margin-top: 0;">Personal Information</h3>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <!-- Skills & Experience -->
+                    <h3>Skills & Experience</h3>
+
+                    <div class="form-group">
+                        <label>Primary Skills (Select all that apply)</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="medical" style="width: auto; padding: 0;">
+                                Medical/First Aid
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="logistics" style="width: auto; padding: 0;">
+                                Logistics
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="construction" style="width: auto; padding: 0;">
+                                Construction
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="translation" style="width: auto; padding: 0;">
+                                Translation
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="teaching" style="width: auto; padding: 0;">
+                                Teaching
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="counseling" style="width: auto; padding: 0;">
+                                Counseling
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Availability -->
+                    <h3>Availability</h3>
+
+                    <div class="form-group">
+                        <label for="availability">When can you volunteer?</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select your availability</option>
+                            <option value="weekends">Weekends Only</option>
+                            <option value="weekdays">Weekdays Only</option>
+                            <option value="flexible">Flexible (Anytime)</option>
+                            <option value="evenings">Evenings Only</option>
+                            <option value="remote">Remote Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="commitment">Time Commitment</label>
+                        <select id="commitment" name="commitment" required>
+                            <option value="">Select commitment level</option>
+                            <option value="4hours">Up to 4 hours/week</option>
+                            <option value="10hours">Up to 10 hours/week</option>
+                            <option value="20hours">Up to 20 hours/week</option>
+                            <option value="fulltime">Full-time (40+ hours/week)</option>
+                        </select>
+                    </div>
+
+                    <!-- Location & Preferences -->
+                    <h3>Preferences</h3>
+
+                    <div class="form-group">
+                        <label for="location">Location/Region</label>
+                        <input type="text" id="location" name="location" required placeholder="City, Country">
+                    </div>
+
+                    <!-- ID Upload -->
+                    <h3>Verification</h3>
+                    <div class="form-group">
+                        <label>Upload ID (Passport, Driver's License, or National ID)</label>
+                        <div style="border: 2px dashed var(--border); border-radius: 8px; padding: 32px; text-align: center; cursor: pointer; transition: var(--transition);" onclick="document.getElementById('id-upload').click()">
+                            <input type="file" id="id-upload" name="idUpload" accept="image/*,.pdf" style="display: none;" onchange="handleFileUpload(this)">
+                            <div style="color: var(--text-secondary);">
+                                <p style="font-size: 2rem; margin-bottom: 8px;">📁</p>
+                                <p>Click to upload or drag and drop</p>
+                                <p style="font-size: 0.875rem;">PNG, JPG or PDF (max. 5MB)</p>
+                            </div>
+                        </div>
+                        <div id="upload-preview" style="margin-top: 12px; display: none;">
+                            <p style="color: var(--success);">✓ File uploaded successfully</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Willing to travel?</label>
+                        <div style="display: flex; gap: 16px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="travel" value="yes" style="width: auto; padding: 0;">
+                                Yes
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="radio" name="travel" value="no" style="width: auto; padding: 0;">
+                                No
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <h3>Additional Information</h3>
+
+                    <div class="form-group">
+                        <label for="bio">Tell us about yourself (optional)</label>
+                        <textarea id="bio" name="bio" placeholder="Share relevant experience, languages spoken, or why you want to volunteer..." style="height: 120px;"></textarea>
+                    </div>
+
+                    <!-- Scripture Section -->
+                    <div class="scripture-section" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 24px; border-radius: 12px; text-align: center; margin-bottom: 24px;">
+                        <p style="color: var(--background); font-style: italic; font-size: 1.125rem; margin-bottom: 8px;">"Carry each other's burdens, and in this way you will fulfill the law of Christ."</p>
+                        <p style="color: rgba(17, 24, 39, 0.8); font-weight: 600; margin: 0;">— Galatians 6:2</p>
+                    </div>
+
+                    <!-- Terms -->
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: flex; align-items: start; gap: 8px; font-weight: normal;">
+                            <input type="checkbox" name="terms" required style="width: auto; padding: 0; margin-top: 4px;">
+                            <span>I agree to the Terms of Service and Privacy Policy</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 16px;">Register as Volunteer</button>
+
+                    <p style="text-align: center; margin: 0;">
+                        Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Log in here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function handleFileUpload(input) {
+            if (input.files && input.files[0]) {
+                const preview = document.getElementById('upload-preview');
+                preview.style.display = 'block';
+                preview.innerHTML = '<p style="color: var(--success);">✓ File uploaded: ' + input.files[0].name + '</p>';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('volunteer-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                const skills = formData.getAll('skills');
+                
+                const data = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    role: 'volunteer',
+                    skills,
+                    availability: formData.get('availability'),
+                    commitment: formData.get('commitment'),
+                    location: formData.get('location'),
+                    travel: formData.get('travel'),
+                    bio: formData.get('bio')
+                };
+                
+                const result = auth.register(data);
+                
+                if (result.success) {
+                    // Show confirmation modal
+                    document.getElementById('success-modal').classList.add('active');
+                } else {
+                    showNotification('Registration failed. Please try again.', 'error');
+                }
+            });
+        });
+    </script>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--success), #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                <span style="font-size: 2.5rem; color: white;">✓</span>
+            </div>
+            <h3 style="margin-bottom: 16px;">Registration Successful!</h3>
+            <p style="margin-bottom: 24px;">Welcome to our volunteer community! Your registration has been submitted and is pending approval. We'll contact you soon.</p>
+            <button class="btn btn-primary" onclick="window.location.href='dashboard-volunteer.html'">Go to Dashboard</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Details - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li class="notification-bell" onclick="window.location.href='inbox.html'">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                    <span class="notification-badge" id="unread-badge" style="display: none;">0</span>
+                </li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container">
+                <a href="browse-cases.html" style="margin-bottom: 24px; display: inline-block;">← Back to Cases</a>
+
+                <div id="case-detail-container" style="display: grid; grid-template-columns: 1fr 350px; gap: 32px; margin-top: 32px;">
+                    <!-- Main Content -->
+                    <div>
+                        <!-- Image Gallery -->
+                        <div style="margin-bottom: 24px;">
+                            <img id="case-image" src="" alt="" style="width: 100%; height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 16px;">
+                            <div style="display: flex; gap: 12px;">
+                                <img src="" alt="Thumbnail 1" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px; opacity: 0.6; cursor: pointer;" onclick="document.getElementById('case-image').src=this.src">
+                                <img src="" alt="Thumbnail 2" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px; opacity: 0.6; cursor: pointer;" onclick="document.getElementById('case-image').src=this.src">
+                                <img src="" alt="Thumbnail 3" style="width: 80px; height: 60px; object-fit: cover; border-radius: 8px; opacity: 0.6; cursor: pointer;" onclick="document.getElementById('case-image').src=this.src">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <h2 id="case-title">Case Title</h2>
+                            <p id="case-location" style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 16px;">📍 Location</p>
+                            <p id="case-description" style="font-size: 1.125rem; line-height: 1.8; color: var(--text-secondary);">Description goes here</p>
+                        </div>
+
+                        <!-- Budget Breakdown -->
+                        <section style="margin-bottom: 32px;">
+                            <h3>Budget Breakdown</h3>
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border);">
+                                        <th style="text-align: left; padding: 12px 0; color: var(--text-secondary);">Category</th>
+                                        <th style="text-align: right; padding: 12px 0; color: var(--text-secondary);">Amount</th>
+                                        <th style="text-align: right; padding: 12px 0; color: var(--text-secondary);">% of Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="budget-table">
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Medical Supplies</td>
+                                        <td style="text-align: right; padding: 12px 0;">$25,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">25%</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Emergency Shelter</td>
+                                        <td style="text-align: right; padding: 12px 0;">$30,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">30%</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Food & Water</td>
+                                        <td style="text-align: right; padding: 12px 0;">$20,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">20%</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Volunteer Logistics</td>
+                                        <td style="text-align: right; padding: 12px 0;">$15,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">15%</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Administrative Costs</td>
+                                        <td style="text-align: right; padding: 12px 0;">$10,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">10%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <!-- Donation History -->
+                        <section style="margin-bottom: 32px;">
+                            <h3>Recent Donations</h3>
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border);">
+                                        <th style="text-align: left; padding: 12px 0; color: var(--text-secondary);">Donor</th>
+                                        <th style="text-align: right; padding: 12px 0; color: var(--text-secondary);">Amount</th>
+                                        <th style="text-align: right; padding: 12px 0; color: var(--text-secondary);">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Anonymous Donor</td>
+                                        <td style="text-align: right; padding: 12px 0; color: var(--success); font-weight: 600;">$5,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">Feb 15, 2024</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Global Relief Foundation</td>
+                                        <td style="text-align: right; padding: 12px 0; color: var(--success); font-weight: 600;">$10,000</td>
+                                        <td style="text-align: right; padding: 12px 0;">Feb 14, 2024</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">John Smith</td>
+                                        <td style="text-align: right; padding: 12px 0; color: var(--success); font-weight: 600;">$250</td>
+                                        <td style="text-align: right; padding: 12px 0;">Feb 13, 2024</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 12px 0;">Sarah Johnson</td>
+                                        <td style="text-align: right; padding: 12px 0; color: var(--success); font-weight: 600;">$500</td>
+                                        <td style="text-align: right; padding: 12px 0;">Feb 12, 2024</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <!-- Volunteers Section -->
+                        <section style="margin-bottom: 32px;">
+                            <h3>Volunteer Opportunities</h3>
+                            <div id="volunteer-opportunities" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                                <!-- Volunteer opportunities will be rendered here -->
+                            </div>
+                        </section>
+
+                        <!-- Updates Section -->
+                        <section>
+                            <h3>Recent Updates</h3>
+                            <div id="updates-container" style="display: flex; flex-direction: column; gap: 16px;">
+                                <!-- Updates will be rendered here -->
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div>
+                        <div class="card" style="position: sticky; top: 80px;">
+                            <h3 style="margin-top: 0;">Case Summary</h3>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-secondary);">Urgency Level</label>
+                                <div id="case-urgency" style="padding: 8px 12px; border-radius: 6px; display: inline-block; font-weight: 600;">Critical</div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Funding Progress</label>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span id="case-fund-amount">$0</span>
+                                    <span id="case-fund-goal">$0</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="fund-progress" class="progress-fill"></div>
+                                </div>
+                                <span id="case-fund-percent" style="font-size: 0.875rem; color: var(--text-secondary);">0%</span>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Volunteers Needed</label>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span id="case-vol-assigned">0</span>
+                                    <span id="case-vol-needed">0</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="volunteer-progress" class="progress-fill"></div>
+                                </div>
+                                <span id="case-vol-percent" style="font-size: 0.875rem; color: var(--text-secondary);">0%</span>
+                            </div>
+
+                            <!-- Donate Form -->
+                            <div style="margin-bottom: 20px; padding: 16px; background-color: var(--surface-light); border-radius: 8px;">
+                                <h4 style="margin-top: 0; margin-bottom: 12px;">Make a Donation</h4>
+                                <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                                    <button type="button" class="amount-btn" data-amount="25" style="flex: 1; padding: 8px;">$25</button>
+                                    <button type="button" class="amount-btn" data-amount="50" style="flex: 1; padding: 8px;">$50</button>
+                                    <button type="button" class="amount-btn" data-amount="100" style="flex: 1; padding: 8px;">$100</button>
+                                </div>
+                                <input type="number" id="donation-amount" placeholder="Custom amount" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface); color: var(--text-primary); margin-bottom: 12px;">
+                                <button class="btn btn-primary" style="width: 100%;" onclick="showDonateModal()">Donate Now</button>
+                            </div>
+
+                            <!-- Offer Help Form -->
+                            <div style="margin-bottom: 20px; padding: 16px; background-color: var(--surface-light); border-radius: 8px;">
+                                <h4 style="margin-top: 0; margin-bottom: 12px;">Offer Your Help</h4>
+                                <select id="help-type" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface); color: var(--text-primary); margin-bottom: 12px;">
+                                    <option value="">Select help type</option>
+                                    <option value="volunteer">Volunteer My Time</option>
+                                    <option value="donation">Donate Supplies</option>
+                                    <option value="money">Monetary Donation</option>
+                                    <option value="food">Donate Food</option>
+                                    <option value="medical">Medical Supplies</option>
+                                    <option value="water">Clean Water/Containers</option>
+                                    <option value="expertise">Share Expertise</option>
+                                </select>
+                                <textarea id="help-description" placeholder="Describe how you can help..." style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface); color: var(--text-primary); margin-bottom: 12px; height: 80px;"></textarea>
+                                <button class="btn btn-secondary" style="width: 100%;" onclick="showHelpModal()">Offer Help</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Discussion Section -->
+                <div class="case-discussion" id="case-discussion-section">
+                    <div class="case-discussion-header">
+                        <h3>💬 Case Discussion</h3>
+                        <p>Communicate with the case coordinator about this project</p>
+                        <div class="scripture-quote">
+                            ✝️ "Carry each other's burdens, and in this way you will fulfill the law of Christ." — Galatians 6:2
+                        </div>
+                    </div>
+                    <div class="discussion-threads" id="discussion-threads">
+                        <!-- Discussion messages will be rendered here -->
+                    </div>
+                    <div class="reply-form" id="discussion-reply-form">
+                        <h4>Ask a Question</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 15px;">
+                            Message the coordinator directly about this case. Your message will be linked to this specific case.
+                        </p>
+                        <input type="text" id="discussion-subject" placeholder="Subject" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 15px;">
+                        <textarea id="discussion-message" placeholder="Type your question or message to the coordinator..." style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; min-height: 100px; margin-bottom: 15px;"></textarea>
+                        <div class="btn-group" style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" onclick="sendCaseMessage()">Send Message</button>
+                            <button class="btn btn-secondary" onclick="viewAllMessages()">View All Messages</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Donation Confirmation Modal -->
+    <div id="donation-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Donation</h3>
+                <button class="modal-close" onclick="closeDonateModal()">&times;</button>
+            </div>
+            <p>Thank you for your generous donation!</p>
+            <p style="font-size: 1.25rem; font-weight: 600; color: var(--primary);" id="modal-donation-amount">$0</p>
+            <p>Your contribution will make a real difference in this community.</p>
+            <div style="display: flex; gap: 12px; margin-top: 24px;">
+                <button class="btn btn-primary" style="flex: 1;" onclick="confirmDonation()">Confirm Donation</button>
+                <button class="btn btn-secondary" style="flex: 1;" onclick="closeDonateModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Confirmation Modal -->
+    <div id="help-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Your Offer</h3>
+                <button class="modal-close" onclick="closeHelpModal()">&times;</button>
+            </div>
+            <p>Thank you for offering to help!</p>
+            <p id="modal-help-type" style="font-size: 1.25rem; font-weight: 600; color: var(--primary);"></p>
+            <p>A coordinator will contact you shortly with more details.</p>
+            <div style="display: flex; gap: 12px; margin-top: 24px;">
+                <button class="btn btn-primary" style="flex: 1;" onclick="confirmHelp()">Confirm</button>
+                <button class="btn btn-secondary" style="flex: 1;" onclick="closeHelpModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .opportunity-card {
+            background-color: var(--surface-light);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .opportunity-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+        }
+
+        .opportunity-card p {
+            margin: 0 0 12px 0;
+            font-size: 0.875rem;
+        }
+
+        .update-item {
+            padding: 16px;
+            border-left: 3px solid var(--primary);
+            background-color: var(--surface);
+            border-radius: 4px;
+        }
+
+        .update-item .update-date {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .update-item p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            #case-detail-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                position: static !important;
+            }
+        }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+        function showDonateModal() {
+            const amount = document.getElementById('donation-amount').value || '50';
+            document.getElementById('modal-donation-amount').textContent = '
+
+            if (!caseData) {
+                document.getElementById('case-detail-container').innerHTML = '<p>Case not found.</p>';
+                return;
+            }
+
+            // Populate case details
+            document.getElementById('case-image').src = caseData.image;
+            document.getElementById('case-image').alt = caseData.title;
+            document.getElementById('case-title').textContent = caseData.title;
+            document.getElementById('case-location').textContent = '📍 ' + caseData.location;
+            document.getElementById('case-description').textContent = caseData.description;
+
+            // Urgency
+            const urgencyEl = document.getElementById('case-urgency');
+            urgencyEl.textContent = caseData.urgency.toUpperCase();
+            urgencyEl.className = `urgency-badge urgency-${caseData.urgency}`;
+
+            // Funding
+            const fundPercent = (caseData.fundRaised / caseData.fundGoal) * 100;
+            document.getElementById('case-fund-amount').textContent = '$' + caseData.fundRaised.toLocaleString();
+            document.getElementById('case-fund-goal').textContent = '$' + caseData.fundGoal.toLocaleString();
+            document.getElementById('fund-progress').style.width = fundPercent + '%';
+            document.getElementById('case-fund-percent').textContent = Math.round(fundPercent) + '%';
+
+            // Volunteers
+            const volPercent = (caseData.volunteersAssigned / caseData.volunteersNeeded) * 100;
+            document.getElementById('case-vol-assigned').textContent = caseData.volunteersAssigned;
+            document.getElementById('case-vol-needed').textContent = caseData.volunteersNeeded;
+            document.getElementById('volunteer-progress').style.width = volPercent + '%';
+            document.getElementById('case-vol-percent').textContent = Math.round(volPercent) + '%';
+
+            // Volunteer Opportunities
+            const opportunities = [
+                { title: 'Medical Support', description: 'First aid and medical assistance' },
+                { title: 'Logistics', description: 'Supply distribution and coordination' },
+                { title: 'Shelter Setup', description: 'Emergency shelter construction' },
+                { title: 'Community Outreach', description: 'Communication and support' }
+            ];
+
+            const oppContainer = document.getElementById('volunteer-opportunities');
+            oppContainer.innerHTML = opportunities.map(opp => `
+                <div class="opportunity-card">
+                    <h4>${opp.title}</h4>
+                    <p>${opp.description}</p>
+                    <button class="btn btn-primary" style="width: 100%; padding: 6px; font-size: 0.875rem;" onclick="window.location.href='register-volunteer.html'">Apply</button>
+                </div>
+            `).join('');
+
+            // Updates
+            const updates = [
+                { date: '2024-02-15', message: 'Medical supplies shipment arriving today. Urgent need for volunteer drivers.' },
+                { date: '2024-02-14', message: 'Successfully set up 3 new emergency shelters. Now accommodating 500 families.' },
+                { date: '2024-02-13', message: 'Fundraising milestone: $75,000 reached! Thank you to all donors.' }
+            ];
+
+            const updatesContainer = document.getElementById('updates-container');
+            updatesContainer.innerHTML = updates.map(update => `
+                <div class="update-item">
+                    <div class="update-date">${update.date}</div>
+                    <p>${update.message}</p>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>
+ + amount;
+            document.getElementById('donation-modal').classList.add('active');
+        }
+        
+        function closeDonateModal() {
+            document.getElementById('donation-modal').classList.remove('active');
+        }
+        
+        function confirmDonation() {
+            showNotification('Thank you for your donation!', 'success');
+            closeDonateModal();
+        }
+        
+        function showHelpModal() {
+            const helpType = document.getElementById('help-type').value;
+            if (!helpType) {
+                showNotification('Please select a help type', 'error');
+                return;
+            }
+            document.getElementById('modal-help-type').textContent = helpType.charAt(0).toUpperCase() + helpType.slice(1);
+            document.getElementById('help-modal').classList.add('active');
+        }
+        
+        function closeHelpModal() {
+            document.getElementById('help-modal').classList.remove('active');
+        }
+        
+        function confirmHelp() {
+            showNotification('Thank you! A coordinator will contact you soon.', 'success');
+            closeHelpModal();
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const caseId = getQueryParam('id');
+            const caseData = mockData.cases.find(c => c.id === caseId);
+
+            if (!caseData) {
+                document.getElementById('case-detail-container').innerHTML = '<p>Case not found.</p>';
+                return;
+            }
+
+            // Populate case details
+            document.getElementById('case-image').src = caseData.image;
+            document.getElementById('case-image').alt = caseData.title;
+            document.getElementById('case-title').textContent = caseData.title;
+            document.getElementById('case-location').textContent = '📍 ' + caseData.location;
+            document.getElementById('case-description').textContent = caseData.description;
+
+            // Urgency
+            const urgencyEl = document.getElementById('case-urgency');
+            urgencyEl.textContent = caseData.urgency.toUpperCase();
+            urgencyEl.className = `urgency-badge urgency-${caseData.urgency}`;
+
+            // Funding
+            const fundPercent = (caseData.fundRaised / caseData.fundGoal) * 100;
+            document.getElementById('case-fund-amount').textContent = '$' + caseData.fundRaised.toLocaleString();
+            document.getElementById('case-fund-goal').textContent = '$' + caseData.fundGoal.toLocaleString();
+            document.getElementById('fund-progress').style.width = fundPercent + '%';
+            document.getElementById('case-fund-percent').textContent = Math.round(fundPercent) + '%';
+
+            // Volunteers
+            const volPercent = (caseData.volunteersAssigned / caseData.volunteersNeeded) * 100;
+            document.getElementById('case-vol-assigned').textContent = caseData.volunteersAssigned;
+            document.getElementById('case-vol-needed').textContent = caseData.volunteersNeeded;
+            document.getElementById('volunteer-progress').style.width = volPercent + '%';
+            document.getElementById('case-vol-percent').textContent = Math.round(volPercent) + '%';
+
+            // Volunteer Opportunities
+            const opportunities = [
+                { title: 'Medical Support', description: 'First aid and medical assistance' },
+                { title: 'Logistics', description: 'Supply distribution and coordination' },
+                { title: 'Shelter Setup', description: 'Emergency shelter construction' },
+                { title: 'Community Outreach', description: 'Communication and support' }
+            ];
+
+            const oppContainer = document.getElementById('volunteer-opportunities');
+            oppContainer.innerHTML = opportunities.map(opp => `
+                <div class="opportunity-card">
+                    <h4>${opp.title}</h4>
+                    <p>${opp.description}</p>
+                    <button class="btn btn-primary" style="width: 100%; padding: 6px; font-size: 0.875rem;" onclick="window.location.href='register-volunteer.html'">Apply</button>
+                </div>
+            `).join('');
+
+            // Updates
+            const updates = [
+                { date: '2024-02-15', message: 'Medical supplies shipment arriving today. Urgent need for volunteer drivers.' },
+                { date: '2024-02-14', message: 'Successfully set up 3 new emergency shelters. Now accommodating 500 families.' },
+                { date: '2024-02-13', message: 'Fundraising milestone: $75,000 reached! Thank you to all donors.' }
+            ];
+
+            const updatesContainer = document.getElementById('updates-container');
+            updatesContainer.innerHTML = updates.map(update => `
+                <div class="update-item">
+                    <div class="update-date">${update.date}</div>
+                    <p>${update.message}</p>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

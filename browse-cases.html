@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Active Cases - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html" class="active">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container">
+                <h2>Active Crisis Cases</h2>
+                <p>Real-time view of ongoing relief efforts around the world. Click on any case to learn more and contribute.</p>
+
+                <!-- Filters -->
+                <div class="filters" style="margin: 32px 0;">
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <label for="region-filter" style="font-weight: 500; color: var(--text-secondary);">Region:</label>
+                            <select id="region-filter" style="padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface); color: var(--text-primary);">
+                                <option value="">All Regions</option>
+                                <option value="africa">Africa</option>
+                                <option value="asia">Asia</option>
+                                <option value="europe">Europe</option>
+                                <option value="americas">Americas</option>
+                                <option value="middle-east">Middle East</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <label for="category-filter" style="font-weight: 500; color: var(--text-secondary);">Category:</label>
+                            <select id="category-filter" style="padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface); color: var(--text-primary);">
+                                <option value="">All Categories</option>
+                                <option value="water">Lack of Water</option>
+                                <option value="disease">Disease Outbreak</option>
+                                <option value="sick-child">Sick Child</option>
+                                <option value="malnutrition">Malnutrition</option>
+                                <option value="food">Food Security</option>
+                                <option value="natural-disaster">Natural Disaster</option>
+                                <option value="health">Health Crisis</option>
+                                <option value="education">Education</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="filter-btn filter-active" data-filter="all">All Cases</button>
+                            <button class="filter-btn" data-filter="critical">Critical</button>
+                            <button class="filter-btn" data-filter="high">High Priority</button>
+                            <button class="filter-btn" data-filter="medium">Medium Priority</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cases Grid -->
+                <div id="cases-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; margin-top: 32px;">
+                    <!-- Cases will be rendered here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .filters {
+            background-color: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.filter-active {
+            background-color: var(--primary);
+            color: var(--background);
+            border-color: var(--primary);
+        }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+        // Render cases on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCases('cases-grid');
+
+            // Filter functionality
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const regionFilter = document.getElementById('region-filter');
+            const categoryFilter = document.getElementById('category-filter');
+            
+            const applyFilters = () => {
+                const urgencyFilter = document.querySelector('.filter-btn.filter-active')?.dataset.filter || 'all';
+                const region = regionFilter?.value || '';
+                const category = categoryFilter?.value || '';
+                
+                let filtered = mockData.cases;
+                
+                // Apply urgency filter
+                if (urgencyFilter !== 'all') {
+                    filtered = filtered.filter(c => c.urgency === urgencyFilter);
+                }
+                
+                // Apply region filter (mock logic)
+                if (region) {
+                    filtered = filtered.filter(c => {
+                        const regionMap = {
+                            'africa': ['Nigeria', 'Kenya', 'Ghana', 'Ethiopia'],
+                            'asia': ['Thailand', 'Indonesia', 'Philippines', 'Japan'],
+                            'europe': ['Turkey', 'Ukraine', 'Greece'],
+                            'americas': ['USA', 'Mexico', 'Brazil'],
+                            'middle-east': ['Syria', 'Yemen', 'Lebanon']
+                        };
+                        return regionMap[region]?.some(r => c.location.includes(r)) || false;
+                    });
+                }
+                
+                // Apply category filter
+                if (category) {
+                    filtered = filtered.filter(c => c.category === category);
+                }
+                
+                renderCases('cases-grid', filtered);
+            };
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('filter-active'));
+                    btn.classList.add('filter-active');
+                    applyFilters();
+                });
+            });
+            
+            if (regionFilter) {
+                regionFilter.addEventListener('change', applyFilters);
+            }
+            
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', applyFilters);
+            }
+        });
+    </script>
+</body>
+</html>

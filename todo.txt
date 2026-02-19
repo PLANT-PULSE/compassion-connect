@@ -1,0 +1,327 @@
+🔵 PROJECT OVERVIEW
+
+Build a complete frontend-only humanitarian crisis coordination platform that allows:
+
+Coordinators to post verified community problems
+
+Donors to fund transparently
+
+Volunteers to offer support
+
+Admin to manage approvals
+
+The UI must look trustworthy, professional, serious, and humanitarian-focused.
+
+🟢 GLOBAL REQUIREMENTS (APPLIES TO ALL PAGES)
+
+☐ Use HTML5, CSS3, Bootstrap 5, and Vanilla JavaScript
+☐ Create reusable navbar and footer components
+☐ Fully responsive (mobile, tablet, desktop)
+☐ Clean folder structure
+☐ Use semantic HTML
+☐ Add smooth sliding animations
+☐ Add hover effects on buttons/cards
+☐ Add animated progress bars
+☐ Add modal popups for confirmations
+☐ Add breadcrumb navigation where necessary
+☐ Add form validation (frontend only)
+☐ Use placeholder/mock data
+☐ Add loading spinners where applicable
+
+🎨 DESIGN REQUIREMENTS
+
+☐ Color Theme:
+
+Deep Blue (Trust)
+
+Green (Impact)
+
+Red (Urgency)
+
+White Background
+
+☐ Professional font selection
+☐ Clean spacing & padding
+☐ Serious humanitarian design (NOT flashy)
+
+🖼 IMAGE REQUIREMENTS
+
+☐ Use royalty-free African humanitarian images (Unsplash/Pexels style placeholders)
+☐ Use images related to:
+
+Clean water
+
+Community health
+
+Children education
+
+Volunteers helping
+
+Churches/community centers
+
+☐ DO NOT copy copyrighted NGO images
+☐ Clearly mark platform as “Demo Platform”
+
+📖 BIBLE VERSES INTEGRATION
+
+Include matching scripture references where appropriate:
+
+☐ Home Page:
+
+James 2:17
+
+Proverbs 19:17
+
+☐ About Page:
+
+Matthew 25:40
+
+☐ Volunteer Page:
+
+Galatians 6:2 – “Carry each other’s burdens…”
+
+☐ Donation Section:
+
+2 Corinthians 9:7 – “God loves a cheerful giver.”
+
+Scriptures must be displayed in styled quote sections.
+
+🌍 PUBLIC PAGES
+🏠 HOME PAGE
+
+☐ Hero section with humanitarian image
+☐ Headline: “Restoring Hope. One Community at a Time.”
+☐ CTA buttons
+☐ Bible verse quote section
+☐ Impact statistics section
+☐ 3 urgent case preview cards
+☐ Animated counters for statistics
+
+📖 ABOUT PAGE
+
+☐ Mission section
+☐ Vision section
+☐ How It Works section
+☐ Transparency explanation
+☐ Data Protection explanation
+☐ Scripture section
+
+🚨 BROWSE CASES PAGE
+
+☐ Filter by:
+
+Region
+
+Category
+
+Urgency
+
+☐ Case cards must contain:
+
+Image
+
+Title
+
+Location
+
+Budget needed
+
+Amount raised
+
+Progress bar (animated)
+
+Urgency badge
+
+View Details button
+
+📄 CASE DETAILS PAGE
+
+☐ Image gallery
+☐ Description
+☐ Budget breakdown table
+☐ Donation progress bar
+☐ Donation history (mock table)
+☐ Volunteer section
+☐ Timeline updates
+☐ Donate form
+☐ Offer Help form
+☐ Confirmation modal
+
+🤝 VOLUNTEER REGISTRATION PAGE
+
+☐ Form fields:
+
+Full name
+
+Phone
+
+Email
+
+Location
+
+Skills (multi-select)
+
+Upload ID placeholder
+
+Availability
+
+☐ Scripture section
+☐ Submit confirmation modal
+
+🏢 COORDINATOR APPLICATION PAGE
+
+☐ Form fields:
+
+Full legal name
+
+Center name
+
+Unique center code (GH08080 format)
+
+Ghana Card input (masked style)
+
+Upload appointment letter
+
+Upload ID
+
+☐ Submit for approval
+☐ Success confirmation animation
+
+🔐 LOGIN PAGE
+
+☐ Email/Phone login
+☐ Password field
+☐ OTP input simulation
+☐ Role selection mock redirect
+
+📝 REGISTER PAGE
+
+☐ Role selection cards:
+
+Donor
+
+Volunteer
+
+Coordinator
+
+☐ Dynamic form switching based on role
+
+🏢 COORDINATOR DASHBOARD
+
+☐ Sidebar layout
+☐ Dashboard home stats
+☐ Create new case page
+☐ My cases page
+☐ Case status badges
+☐ Edit case modal
+☐ Add update form
+☐ Upload receipt placeholder
+
+💰 DONOR DASHBOARD
+
+☐ Donation history table
+☐ Download receipt button
+☐ Saved cases list
+☐ Impact summary
+☐ Chart.js graph integration
+
+🤝 VOLUNTEER DASHBOARD
+
+☐ Edit skills page
+☐ Available cases page
+☐ Offer help button
+☐ Engagement status page
+
+🛡 ADMIN DASHBOARD
+
+☐ Admin overview stats
+☐ Case approval page
+☐ Approve/Reject buttons
+☐ User management table
+☐ Suspend/Verify buttons
+☐ Financial monitoring table
+☐ Export report button
+☐ Audit log page
+
+✨ ANIMATIONS & UI EFFECTS
+
+☐ Smooth page transitions
+☐ Card hover elevation
+☐ Slide-in sections on scroll
+☐ Animated progress bars
+☐ Counter animation for stats
+☐ Button ripple effects
+☐ Form validation animation
+☐ Loading spinner animations
+
+📂 FILE STRUCTURE REQUIREMENTS
+
+☐ Organize files as:
+
+index.html
+
+about.html
+
+cases.html
+
+case-details.html
+
+login.html
+
+register.html
+
+volunteer.html
+
+coordinator-apply.html
+
+dashboards/
+
+admin/
+
+donor/
+
+coordinator/
+
+volunteer/
+
+assets/
+
+css/
+
+js/
+
+images/
+
+🧪 FINAL QUALITY CHECK REQUIREMENTS
+
+The AI must:
+
+☐ Ensure no page is incomplete
+☐ Fix any missing sections
+☐ Ensure consistent styling across pages
+☐ Ensure all links work
+☐ Ensure responsive layout works
+☐ Ensure no broken images
+☐ Ensure no unstyled components
+☐ Ensure all Bible verses are correctly placed
+☐ Ensure progress bars function visually
+☐ Ensure all modals function
+☐ Ensure filters work (mock JS logic)
+
+If anything is missing, the AI must automatically correct and complete it.
+
+🚀 FINAL DELIVERABLE EXPECTATION
+
+The final product must:
+
+Look investor-ready
+
+Look NGO-professional
+
+Feel secure and trustworthy
+
+Demonstrate transparency
+
+Demonstrate humanitarian mission
+
+Be suitable for Ghana & Africa context

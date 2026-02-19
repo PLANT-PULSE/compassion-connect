@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="dashboard-volunteer.html">Dashboard</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="profile-volunteer.html" class="active">My Profile</a></li>
+                <li><a href="#" class="btn btn-primary logout-link">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container" style="max-width: 600px;">
+                <a href="dashboard-volunteer.html" style="display: inline-block; margin-bottom: 24px;">← Back to Dashboard</a>
+                
+                <div class="card" style="text-align: center; padding: 32px; margin-bottom: 24px;">
+                    <div style="width: 100px; height: 100px; margin: 0 auto 16px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--background); font-weight: 700; font-size: 2rem;">JC</div>
+                    <h2 id="user-name" style="margin-bottom: 8px;">James Chen</h2>
+                    <p style="margin: 0; color: var(--text-secondary);">Volunteer since 2024</p>
+                </div>
+
+                <form id="profile-form" class="card" style="padding: 32px;">
+                    <h3 style="margin-top: 0;">Personal Information</h3>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" value="James Chen">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="james.chen@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567">
+                    </div>
+
+                    <h3>Skills & Experience</h3>
+
+                    <div class="form-group">
+                        <label>Your Skills</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="first-aid" checked style="width: auto; padding: 0;">
+                                First Aid
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="logistics" checked style="width: auto; padding: 0;">
+                                Logistics
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                                <input type="checkbox" name="skills" value="translation" style="width: auto; padding: 0;">
+                                Translation
+                            </label>
+                        </div>
+                    </div>
+
+                    <h3>Availability & Preferences</h3>
+
+                    <div class="form-group">
+                        <label for="availability">When can you volunteer?</label>
+                        <select id="availability" name="availability">
+                            <option value="weekends" selected>Weekends Only</option>
+                            <option value="weekdays">Weekdays Only</option>
+                            <option value="flexible">Flexible (Anytime)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location/Region</label>
+                        <input type="text" id="location" name="location" value="New York, USA">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.getCurrentUser();
+            if (!user || user.role !== 'volunteer') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('name').value = user.name;
+            document.getElementById('email').value = user.email;
+
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showNotification('Profile updated successfully!', 'success');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinator Dashboard - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="dashboard-coordinator.html" class="active">Dashboard</a></li>
+                <li><a href="browse-cases.html">View Cases</a></li>
+                <li><a href="profile-coordimator.html">My Profile</a></li>
+                <li><a href="#" class="btn btn-primary logout-link">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                    <div>
+                        <h2 style="margin-bottom: 8px;">Command Center</h2>
+                        <p>Manage crisis response and coordinate relief efforts in real-time.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openCreateCase()">+ Create New Case</button>
+                </div>
+
+                <!-- Key Metrics -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 32px;">
+                    <div class="stat-card">
+                        <h3 id="active-cases-count">3</h3>
+                        <p>Active Cases</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="volunteers-count">145</h3>
+                        <p>Assigned Volunteers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="funds-count">$75K</h3>
+                        <p>Funds Mobilized</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="teams-count">8</h3>
+                        <p>Active Teams</p>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 32px;">
+                    <!-- Managed Cases -->
+                    <section>
+                        <h3>Your Managed Cases</h3>
+                        <div id="managed-cases" style="display: flex; flex-direction: column; gap: 16px;">
+                            <!-- Cases will be rendered here -->
+                        </div>
+                    </section>
+
+                    <!-- Quick Stats -->
+                    <section>
+                        <div class="card">
+                            <h3 style="margin-top: 0;">Quick Actions</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <button class="btn btn-primary" style="width: 100%;" onclick="alert('Create new case')">Create Case</button>
+                                <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Send announcement')">Send Announcement</button>
+                                <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Request volunteers')">Request Volunteers</button>
+                                <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Generate report')">Generate Report</button>
+                            </div>
+                        </div>
+
+                        <div class="card" style="margin-top: 16px;">
+                            <h4 style="margin-top: 0;">System Status</h4>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <div style="width: 12px; height: 12px; background-color: #10B981; border-radius: 50%;"></div>
+                                <span>All systems operational</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);">Last updated 2 minutes ago</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Team Management -->
+                <section style="margin-top: 48px;">
+                    <h3>Team Leaders</h3>
+                    <div style="position: relative; padding: 24px 0; padding-left: 40px;">
+                        <div style="position: absolute; left: 0; top: 0; width: 2px; height: 100%; background-color: var(--border);"></div>
+                        
+                        <div style="margin-bottom: 32px; position: relative;">
+                            <div style="position: absolute; left: -18px; width: 20px; height: 20px; background-color: var(--primary); border-radius: 50%; border: 3px solid var(--background);"></div>
+                            <h4 style="margin-top: 0;">25 volunteers deployed (2024-02-15)</h4>
+                            <p style="margin: 0;">Additional medical support team sent to Turkey earthquake response.</p>
+                        </div>
+
+                        <div style="margin-bottom: 32px; position: relative;">
+                            <div style="position: absolute; left: -18px; width: 20px; height: 20px; background-color: var(--primary); border-radius: 50%; border: 3px solid var(--background);"></div>
+                            <h4 style="margin-top: 0;">$50,000 fundraising milestone (2024-02-14)</h4>
+                            <p style="margin: 0;">Community has raised critical funds for shelter construction.</p>
+                        </div>
+
+                        <div style="position: relative;">
+                            <div style="position: absolute; left: -18px; width: 20px; height: 20px; background-color: var(--primary); border-radius: 50%; border: 3px solid var(--background);"></div>
+                            <h4 style="margin-top: 0;">New case activated (2024-02-13)</h4>
+                            <p style="margin: 0;">Southeast Asia Flooding response team mobilized and coordinated.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Team Management -->
+                <section style="margin-top: 48px;">
+                    <h3>Team Leaders</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 24px;">
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--background); font-weight: 700;">MK</div>
+                                <div>
+                                    <h4 style="margin: 0;">Maria Khan</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);">Medical Team Lead</p>
+                                </div>
+                            </div>
+                            <p style="margin-bottom: 12px; font-size: 0.875rem;">Leading 12 volunteers in Turkey earthquake response.</p>
+                            <button class="btn btn-secondary" style="width: 100%;">Send Message</button>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--background); font-weight: 700;">JP</div>
+                                <div>
+                                    <h4 style="margin: 0;">James Park</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);">Logistics Lead</p>
+                                </div>
+                            </div>
+                            <p style="margin-bottom: 12px; font-size: 0.875rem;">Coordinating supply distribution across 3 sites.</p>
+                            <button class="btn btn-secondary" style="width: 100%;">Send Message</button>
+                        </div>
+
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--background); font-weight: 700;">AC</div>
+                                <div>
+                                    <h4 style="margin: 0;">Amara Chen</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);">Community Outreach</p>
+                                </div>
+                            </div>
+                            <p style="margin-bottom: 12px; font-size: 0.875rem;">Maintaining communication with 8 local organizations.</p>
+                            <button class="btn btn-secondary" style="width: 100%;">Send Message</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Create Case Modal -->
+    <div id="create-case-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Create New Case</h3>
+                <button class="modal-close" onclick="closeCreateCase()">&times;</button>
+            </div>
+            <form id="create-case-form">
+                <div class="form-group">
+                    <label for="case-title">Case Title</label>
+                    <input type="text" id="case-title" name="title" required placeholder="e.g., Lack of Clean Water in Community">
+                </div>
+                
+                <div class="form-group">
+                    <label for="case-category">Category</label>
+                    <select id="case-category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="water">Lack of Water</option>
+                        <option value="disease">Disease Outbreak</option>
+                        <option value="sick-child">Sick Child</option>
+                        <option value="malnutrition">Malnutrition</option>
+                        <option value="food">Food Security</option>
+                        <option value="health">Health Crisis</option>
+                        <option value="natural-disaster">Natural Disaster</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="case-location">Location</label>
+                    <input type="text" id="case-location" name="location" required placeholder="Community/Center Name, City, Country">
+                </div>
+                
+                <div class="form-group">
+                    <label for="case-description">Description</label>
+                    <textarea id="case-description" name="description" required placeholder="Describe the problem in detail..." style="height: 100px;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="case-budget">Estimated Budget ($)</label>
+                    <input type="number" id="case-budget" name="fundGoal" required placeholder="e.g., 5000" min="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteers-needed">Volunteers Needed</label>
+                    <input type="number" id="volunteers-needed" name="volunteersNeeded" required placeholder="e.g., 10" min="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="urgency-level">Urgency Level</label>
+                    <select id="urgency-level" name="urgency" required>
+                        <option value="critical">Critical - Immediate action needed</option>
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Case</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeCreateCase()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .case-management-card {
+            background-color: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .case-management-card h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .case-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .case-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .case-stat {
+            font-size: 0.875rem;
+        }
+
+        .case-stat label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .case-stat strong {
+            color: var(--primary);
+            font-size: 1.125rem;
+        }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.getCurrentUser();
+            
+            if (!user || user.role !== 'coordinator') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update stats
+            document.getElementById('active-cases-count').textContent = mockData.cases.length;
+            const totalVolunteers = mockData.cases.reduce((sum, c) => sum + c.volunteersAssigned, 0);
+            document.getElementById('volunteers-count').textContent = totalVolunteers;
+            const totalFunds = mockData.cases.reduce((sum, c) => sum + c.fundRaised, 0);
+            document.getElementById('funds-count').textContent = '$' + Math.round(totalFunds / 1000) + 'K';
+
+            // Render managed cases
+            const casesContainer = document.getElementById('managed-cases');
+            casesContainer.innerHTML = mockData.cases.map(caseData => {
+                const fundPercent = (caseData.fundRaised / caseData.fundGoal) * 100;
+                const volPercent = (caseData.volunteersAssigned / caseData.volunteersNeeded) * 100;
+                
+                return `
+                    <div class="case-management-card">
+                        <h4>${caseData.title}</h4>
+                        <span class="case-status">${caseData.status.toUpperCase()}</span>
+                        
+                        <div class="case-stats">
+                            <div class="case-stat">
+                                <label>Funding</label>
+                                <strong>${caseData.fundRaised.toLocaleString()}</strong>
+                                <div class="progress-bar" style="margin-top: 6px; margin-bottom: 4px;">
+                                    <div class="progress-fill" style="width: ${fundPercent}%;"></div>
+                                </div>
+                                <span style="font-size: 0.75rem; color: var(--text-secondary);">${caseData.fundGoal.toLocaleString()} goal</span>
+                            </div>
+                            <div class="case-stat">
+                                <label>Volunteers</label>
+                                <strong>${caseData.volunteersAssigned}</strong>
+                                <div class="progress-bar" style="margin-top: 6px; margin-bottom: 4px;">
+                                    <div class="progress-fill" style="width: ${volPercent}%;"></div>
+                                </div>
+                                <span style="font-size: 0.75rem; color: var(--text-secondary);">${caseData.volunteersNeeded} needed</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-secondary" style="width: 100%;" onclick="window.location.href='case-detail.html?id=${caseData.id}'">Manage Case</button>
+                    </div>
+                `;
+            }).join('');
+        });
+        
+        // Create case functions
+        function openCreateCase() {
+            document.getElementById('create-case-modal').classList.add('active');
+        }
+        
+        function closeCreateCase() {
+            document.getElementById('create-case-modal').classList.remove('active');
+        }
+        
+        document.getElementById('create-case-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const newCase = {
+                id: 'case' + Date.now(),
+                title: formData.get('title'),
+                category: formData.get('category'),
+                location: formData.get('location'),
+                description: formData.get('description'),
+                fundGoal: parseInt(formData.get('fundGoal')),
+                fundRaised: 0,
+                volunteersNeeded: parseInt(formData.get('volunteersNeeded')),
+                volunteersAssigned: 0,
+                urgency: formData.get('urgency'),
+                status: 'pending',
+                updatedAt: new Date().toISOString().split('T')[0],
+                image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%231F2937%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22%23F59E0B%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E' + encodeURIComponent(formData.get('title')) + '%3C/text%3E%3C/svg%3E'
+            };
+            
+            mockData.cases.push(newCase);
+            showNotification('Case submitted for approval!', 'success');
+            closeCreateCase();
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

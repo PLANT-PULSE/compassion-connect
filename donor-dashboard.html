@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="donor-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="#">My Donations</a></li>
+                <li><a href="#" class="btn btn-primary logout-link">Log Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                    <div>
+                        <h2 style="margin-bottom: 8px;">Welcome, <span id="user-name">Donor</span>!</h2>
+                        <p>Thank you for your generous contributions to crisis relief efforts.</p>
+                    </div>
+                    <a href="browse-cases.html" class="btn btn-primary">Make a Donation</a>
+                </div>
+
+                <!-- Stats Overview -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 32px 0;">
+                    <div class="stat-card">
+                        <h3 id="total-donated">$0</h3>
+                        <p>Total Donated</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="donation-count">0</h3>
+                        <p>Donations Made</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="cases-supported">0</h3>
+                        <p>Cases Supported</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="impact-score">0</h3>
+                        <p>Impact Score</p>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 32px;">
+                    <!-- Donation History -->
+                    <section>
+                        <h3>Donation History</h3>
+                        <div class="card" style="padding: 0; overflow: hidden;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background-color: var(--surface-light);">
+                                        <th style="text-align: left; padding: 16px; color: var(--text-secondary);">Case</th>
+                                        <th style="text-align: right; padding: 16px; color: var(--text-secondary);">Amount</th>
+                                        <th style="text-align: right; padding: 16px; color: var(--text-secondary);">Date</th>
+                                        <th style="text-align: center; padding: 16px; color: var(--text-secondary);">Receipt</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donation-table">
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 16px;">Turkey Earthquake Relief</td>
+                                        <td style="text-align: right; padding: 16px; color: var(--primary); font-weight: 600;">$250</td>
+                                        <td style="text-align: right; padding: 16px;">Feb 15, 2024</td>
+                                        <td style="text-align: center; padding: 16px;">
+                                            <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.875rem;">Download</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 16px;">Southeast Asia Flooding</td>
+                                        <td style="text-align: right; padding: 16px; color: var(--primary); font-weight: 600;">$100</td>
+                                        <td style="text-align: right; padding: 16px;">Feb 10, 2024</td>
+                                        <td style="text-align: center; padding: 16px;">
+                                            <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.875rem;">Download</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <td style="padding: 16px;">Wildfire Evacuation Support</td>
+                                        <td style="text-align: right; padding: 16px; color: var(--primary); font-weight: 600;">$500</td>
+                                        <td style="text-align: right; padding: 16px;">Feb 5, 2024</td>
+                                        <td style="text-align: center; padding: 16px;">
+                                            <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.875rem;">Download</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Sidebar -->
+                    <section>
+                        <div class="card">
+                            <h3 style="margin-top: 0;">Quick Actions</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <a href="browse-cases.html" class="btn btn-primary" style="text-align: center;">Browse Cases</a>
+                                <button class="btn btn-secondary" style="width: 100%;">View Impact Report</button>
+                                <button class="btn btn-secondary" style="width: 100%;">Update Payment Method</button>
+                            </div>
+                        </div>
+
+                        <!-- Saved Cases -->
+                        <div class="card" style="margin-top: 16px;">
+                            <h4 style="margin-top: 0;">Saved Cases</h4>
+                            <div id="saved-cases" style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="padding: 12px; background-color: var(--surface-light); border-radius: 8px;">
+                                    <h5 style="margin: 0 0 4px 0; color: var(--primary);">Turkey Earthquake</h5>
+                                    <p style="margin: 0; font-size: 0.875rem;">Last updated: 2 hours ago</p>
+                                </div>
+                                <div style="padding: 12px; background-color: var(--surface-light); border-radius: 8px;">
+                                    <h5 style="margin: 0 0 4px 0; color: var(--primary);">Flood Relief Ghana</h5>
+                                    <p style="margin: 0; font-size: 0.875rem;">New update available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Impact Summary -->
+                <section style="margin-top: 48px;">
+                    <h3>Your Impact Summary</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;">
+                        <div class="card">
+                            <h4 style="color: var(--primary);">Lives Impacted</h4>
+                            <p style="font-size: 2rem; font-weight: 700; margin: 16px 0;">1,250+</p>
+                            <p>People directly helped through your donations</p>
+                        </div>
+                        <div class="card">
+                            <h4 style="color: var(--primary);">Communities Supported</h4>
+                            <p style="font-size: 2rem; font-weight: 700; margin: 16px 0;">8</p>
+                            <p>Communities receiving aid from your contributions</p>
+                        </div>
+                        <div class="card">
+                            <h4 style="color: var(--primary);">Relief Projects</h4>
+                            <p style="font-size: 2rem; font-weight: 700; margin: 16px 0;">3</p>
+                            <p>Active projects funded by your donations</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chart Section -->
+                <section style="margin-top: 48px;">
+                    <h3>Donation Trend</h3>
+                    <div class="card" style="padding: 24px;">
+                        <div style="height: 200px; display: flex; align-items: flex-end; justify-content: space-around; gap: 16px;">
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div style="width: 40px; height: 80px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); border-radius: 4px;"></div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">Oct</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div style="width: 40px; height: 120px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); border-radius: 4px;"></div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">Nov</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div style="width: 40px; height: 60px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); border-radius: 4px;"></div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">Dec</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div style="width: 40px; height: 100px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); border-radius: 4px;"></div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">Jan</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                <div style="width: 40px; height: 140px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); border-radius: 4px;"></div>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">Feb</span>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 16px; color: var(--text-secondary);">Monthly donation amounts over time</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.getCurrentUser();
+            
+            if (!user || user.role !== 'donor') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update user name
+            if (user.name) {
+                document.getElementById('user-name').textContent = user.name;
+            }
+
+            // Update stats
+            document.getElementById('total-donated').textContent = '$' + (user.totalDonated || 850).toLocaleString();
+            document.getElementById('donation-count').textContent = user.donations?.length || 3;
+            document.getElementById('cases-supported').textContent = '3';
+            document.getElementById('impact-score').textContent = '85';
+        });
+    </script>
+</body>
+</html>

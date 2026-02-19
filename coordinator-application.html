@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply as Coordinator - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn btn-primary">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container" style="max-width: 700px;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h2>Apply as a Coordinator</h2>
+                    <p>Join our network of local coordinators and lead crisis response efforts in your community.</p>
+                </div>
+
+                <form id="coordinator-form" class="card" style="padding: 32px;">
+                    <!-- Personal Information -->
+                    <h3 style="margin-top: 0;">Personal Information</h3>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Legal Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+233 50 123 4567">
+                    </div>
+
+                    <!-- Organization Information -->
+                    <h3>Organization Information</h3>
+
+                    <div class="form-group">
+                        <label for="centerName">Center/Organization Name</label>
+                        <input type="text" id="centerName" name="centerName" required placeholder="Community Relief Center">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="centerCode">Unique Center Code</label>
+                        <input type="text" id="centerCode" name="centerCode" required placeholder="GH08080" pattern="GH[0-9]{5}" title="Format: GH followed by 5 digits">
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">Format: GH followed by 5 digits (e.g., GH08080)</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organizationType">Organization Type</label>
+                        <select id="organizationType" name="organizationType" required>
+                            <option value="">Select type</option>
+                            <option value="church">Church/Religious Organization</option>
+                            <option value="ngo">NGO</option>
+                            <option value="community">Community Organization</option>
+                            <option value="government">Government Agency</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Physical Address</label>
+                        <textarea id="address" name="address" required placeholder="Full address of your center" style="height: 80px;"></textarea>
+                    </div>
+
+                    <!-- Verification Documents -->
+                    <h3>Verification Documents</h3>
+
+                    <div class="form-group">
+                        <label>Ghana Card Number (Masked)</label>
+                        <input type="text" id="ghCard" name="ghCard" placeholder="GHA-XXXXXXXXX-X" style="font-family: monospace;">
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">For verification purposes only</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Appointment Letter</label>
+                        <div style="border: 2px dashed var(--border); border-radius: 8px; padding: 24px; text-align: center; cursor: pointer;" onclick="document.getElementById('appointment-upload').click()">
+                            <input type="file" id="appointment-upload" accept=".pdf,.doc,.docx" style="display: none;">
+                            <div>
+                                <p style="font-size: 1.5rem; margin-bottom: 8px;">📄</p>
+                                <p>Click to upload appointment letter</p>
+                                <p style="font-size: 0.875rem;">PDF, DOC or DOCX (max. 10MB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload ID Document</label>
+                        <div style="border: 2px dashed var(--border); border-radius: 8px; padding: 24px; text-align: center; cursor: pointer;" onclick="document.getElementById('id-upload').click()">
+                            <input type="file" id="id-upload" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                            <div>
+                                <p style="font-size: 1.5rem; margin-bottom: 8px;">🪪</p>
+                                <p>Click to upload ID (Passport, Driver's License)</p>
+                                <p style="font-size: 0.875rem;">PDF, JPG or PNG (max. 5MB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <h3>Experience</h3>
+
+                    <div class="form-group">
+                        <label for="experience">Describe your experience in community leadership or crisis response</label>
+                        <textarea id="experience" name="experience" placeholder="Tell us about your relevant experience..." style="height: 120px;"></textarea>
+                    </div>
+
+                    <!-- Terms -->
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: flex; align-items: start; gap: 8px; font-weight: normal;">
+                            <input type="checkbox" name="terms" required style="width: auto; padding: 0; margin-top: 4px;">
+                            <span>I certify that all information provided is accurate. I agree to the Terms of Service and Privacy Policy.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 16px;">Submit Application</button>
+
+                    <p style="text-align: center; margin: 0;">
+                        Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Log in here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                <span style="font-size: 2.5rem; color: white;">✓</span>
+            </div>
+            <h3 style="margin-bottom: 16px;">Application Submitted!</h3>
+            <p style="margin-bottom: 8px;">Thank you for applying to become a coordinator.</p>
+            <p style="margin-bottom: 24px; color: var(--text-secondary);">Your application is now pending review. We'll contact you within 3-5 business days.</p>
+            <button class="btn btn-primary" onclick="window.location.href='index.html'">Return to Home</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('coordinator-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Show success animation
+                document.getElementById('success-modal').classList.add('active');
+                
+                // In a real app, this would send data to the server
+                setTimeout(() => {
+                    showNotification('Application submitted successfully!', 'success');
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

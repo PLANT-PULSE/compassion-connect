@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Crisis & Community Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Crisis & Community</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse-cases.html">Browse Cases</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="active">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-content">
+            <div class="container" style="max-width: 500px;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h2>Welcome Back</h2>
+                    <p>Log in to access your dashboard and manage your contributions.</p>
+                </div>
+
+                <form id="login-form" class="card" style="padding: 32px;">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••">
+                    </div>
+
+                    <div id="otp-section" style="display: none; margin-bottom: 24px;">
+                        <label>One-Time Password (OTP)</label>
+                        <div style="display: flex; gap: 8px; justify-content: center; margin-top: 8px;">
+                            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; border: 2px solid var(--border); border-radius: 8px; background-color: var(--surface); color: var(--text-primary);">
+                            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; border: 2px solid var(--border); border-radius: 8px; background-color: var(--surface); color: var(--text-primary);">
+                            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; border: 2px solid var(--border); border-radius: 8px; background-color: var(--surface); color: var(--text-primary);">
+                            <input type="text" maxlength="1" class="otp-input" style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; border: 2px solid var(--border); border-radius: 8px; background-color: var(--surface); color: var(--text-primary);">
+                        </div>
+                        <p style="text-align: center; margin-top: 8px; font-size: 0.875rem; color: var(--text-secondary);">Enter the 4-digit code sent to your email</p>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" name="remember" style="width: auto; padding: 0;">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="login-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 16px;">Log In</button>
+
+                    <p style="text-align: center; margin: 0;">
+                        Don't have an account? 
+                        <a href="register.html" style="color: var(--primary); font-weight: 600;">Register</a>
+                    </p>
+                </form>
+
+                <!-- Demo Credentials -->
+                <div class="card" style="margin-top: 32px; background-color: rgba(245, 158, 11, 0.05); border-color: var(--primary);">
+                    <h4 style="margin-top: 0;">Demo Credentials</h4>
+                    <p style="margin-bottom: 12px;"><strong>Coordinator:</strong></p>
+                    <p style="margin: 0 0 16px 0; font-family: monospace; background-color: var(--surface); padding: 8px; border-radius: 4px;">
+                        sarah.johnson@crisishelp.org / password
+                    </p>
+                    <p style="margin-bottom: 12px;"><strong>Volunteer:</strong></p>
+                    <p style="margin: 0 0 16px 0; font-family: monospace; background-color: var(--surface); padding: 8px; border-radius: 4px;">
+                        james.chen@email.com / password
+                    </p>
+                    <p style="margin-bottom: 0;"><strong>Donor:</strong></p>
+                    <p style="margin: 0; font-family: monospace; background-color: var(--surface); padding: 8px; border-radius: 4px;">
+                        emma@email.com / password
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Crisis & Community</h4>
+                <p>Coordinating global disaster relief efforts.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="browse-cases.html">Active Cases</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Crisis & Community Support Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('login-form');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            let showOTP = false;
+            
+            // OTP input handling
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', (e) => {
+                    if (e.target.value && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                });
+                
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (!showOTP) {
+                    // First step: validate email/password
+                    const result = auth.login(email, password);
+                    
+                    if (result.success) {
+                        showOTP = true;
+                        document.getElementById('otp-section').style.display = 'block';
+                        document.getElementById('login-btn').textContent = 'Verify OTP';
+                        showNotification('OTP sent to your email! (Demo: use any 4 digits)', 'success');
+                    } else {
+                        showNotification('Invalid email or password', 'error');
+                    }
+                } else {
+                    // Second step: verify OTP
+                    const otp = Array.from(otpInputs).map(i => i.value).join('');
+                    if (otp.length === 4) {
+                        showNotification('Login successful! Redirecting...', 'success');
+                        const user = auth.getCurrentUser();
+                        setTimeout(() => {
+                            window.location.href = `dashboard-${user.role}.html`;
+                        }, 1500);
+                    } else {
+                        showNotification('Please enter the complete OTP', 'error');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
